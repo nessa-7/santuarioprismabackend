@@ -9,6 +9,11 @@ const avesController = {
         const nuevo = req.body;
         const nuevaave = await aveService.guardarAves(nuevo);
         res.json({mensaje: "Ave creada", ave: nuevaave});
+    },
+    async eliminarAve(req, res){
+        const id = req.params.id;
+        await aveService.eliminarAve(id);
+        res.json({mensaje: "Ave eliminada"});
     }
 }
 module.exports = avesController;

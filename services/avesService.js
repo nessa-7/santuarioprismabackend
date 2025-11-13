@@ -9,8 +9,15 @@ const aveService = {
         return await prisma.ave.findMany();
     },
     //almacenar las aves uno a uno
-    async guardarAves(datos){
-        return await prisma.ave.create({datos})
+    async guardarAves(data){
+        return await prisma.ave.create({data})
+    },
+
+    async eliminarAve(id){
+        return await prisma.ave.delete({
+            where: {id:Number(id)}
+        })
     }
+
 }
 module.exports = aveService;
